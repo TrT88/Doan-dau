@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đoán Dấu — Trò chơi dấu tiếng Việt</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --cream: #fff8e7;
+    --paper: #fffdf5;
+    --ink: #22301f;
+    --green: #1d5c3f;
+    --green-soft: #e3efe6;
+    --amber: #e8a317;
+    --amber-soft: #fdf0c8;
+    --red: #c0392b;
+    --red-soft: #fdecea;
+    --line: #e5dcc3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--cream); color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif; }
+  #app { max-width: 640px; margin: 0 auto; padding: 20px 16px 32px; }
+  h1 { margin: 0; font-size: 44px; line-height: 1.05; color: var(--green); text-align: center; letter-spacing: 1px; }
+  .sub { text-align: center; color: #5a6b57; margin: 6px 0 18px; font-size: 15px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; box-shadow: 0 2px 10px rgba(60, 50, 20, 0.06); }
+  .hud { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 15px; }
+  .hud b { font-size: 18px; }
+  .hud .hearts { color: var(--red); letter-spacing: 2px; font-size: 18px; }
+  .timer { height: 10px; border-radius: 6px; background: #eee4c8; overflow: hidden; margin-bottom: 14px; }
+  .timer > div { height: 100%; background: var(--green); width: 100%; }
+  .timer.low > div { background: var(--red); }
+  .clue { font-size: 19px; line-height: 1.45; text-align: center; min-height: 56px;
+    display: flex; align-items: center; justify-content: center; padding: 4px 8px; }
+  .clue .q { color: #8a7a4d; font-size: 13px; display: block; letter-spacing: 2px; text-transform: uppercase; }
+  .tile { text-align: center; font-size: 76px; font-weight: 800; letter-spacing: 4px;
+    color: var(--green); padding: 10px 0 4px; text-transform: uppercase; line-height: 1.1; }
+  .tile .target { border-bottom: 5px solid var(--amber); }
+  .tile .other { color: #7a8a76; }
+  .tile.correct { color: var(--green); }
+  .tile.wrong { color: var(--red); }
+  .marks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
+  .mark-btn { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 2px 8px;
+    cursor: pointer; font-family: inherit; }
+  .mark-btn:hover { border-color: var(--amber); background: var(--amber-soft); }
+  .mark-btn:disabled { cursor: default; opacity: 0.85; }
+  .mark-btn .sample { display: block; font-size: 30px; font-weight: 700; color: var(--green); line-height: 1.1; }
+  .mark-btn .name { display: block; font-size: 11px; color: #6b7a67; margin-top: 2px; }
+  .mark-btn .key { display: block; font-size: 10px; color: #a99e7d; }
+  .mark-btn.picked-correct { border-color: var(--green); background: var(--green-soft); }
+  .mark-btn.picked-wrong { border-color: var(--red); background: var(--red-soft); }
+  .feedback { text-align: center; font-size: 20px; min-height: 30px; margin-top: 14px; font-weight: 700; }
+  .feedback.good { color: var(--green); }
+  .feedback.bad { color: var(--red); }
+  .feedback .word { font-size: 26px; }
+  .big-btn { display: block; width: 100%; margin-top: 16px; padding: 14px; font-size: 20px; font-weight: 700;
+    font-family: inherit; color: #fff; background: var(--green); border: none; border-radius: 12px; cursor: pointer; }
+  .big-btn:hover { background: #26714f; }
+  .big-btn.ghost { background: #fff; color: var(--green); border: 2px solid var(--green); }
+  .rules { font-size: 15px; line-height: 1.6; color: #43503f; }
+  .rules li { margin-bottom: 6px; }
+  .score-line { text-align: center; font-size: 18px; margin: 8px 0; }
+  .score-line b { font-size: 34px; color: var(--green); }
+  .rank { text-align: center; font-size: 26px; font-weight: 800; color: var(--amber); margin: 6px 0 2px;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+  .muted { text-align: center; color: #7a8a76; font-size: 14px; }
+  .streak { text-align: center; color: #b97f06; font-weight: 700; min-height: 20px; font-size: 15px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>ĐOÁN DẤU</h1>
+  <p class="sub">Trò chơi dấu tiếng Việt — một dấu sai, nghĩa đổi hẳn</p>
+  <div id="screen"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
